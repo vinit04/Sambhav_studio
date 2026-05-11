@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sambhav Architects Nashik"
+version = "1.0.0"
+id = "artifacts/sambhav-architects"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21527
+
+[services.development]
+run = "pnpm --filter @workspace/sambhav-architects run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sambhav-architects", "run", "build" ]
+publicDir = "artifacts/sambhav-architects/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21527"
+BASE_PATH = "/"

@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "KlrgKAWmsfK5qiKoylpuf"
+uri = "file://artifacts/sambhav-architects/src/assets/hero-bg.png"
+type = "image"
+title = "Luxury modern home night"
+
+[[generated]]
+id = "zQZSPmNH64ZFPBolq-Ubu"
+uri = "file://artifacts/sambhav-architects/src/assets/about-workspace.png"
+type = "image"
+title = "Atelier workspace"
+
+[[generated]]
+id = "EHmy2HvITkKDFj_j_7qaD"
+uri = "file://artifacts/sambhav-architects/src/assets/portfolio-skyline.png"
+type = "image"
+title = "Skyline Residence Nashik"
+
+[[generated]]
+id = "GZ6dnM950Jmn_VqVCUf1b"
+uri = "file://artifacts/sambhav-architects/src/assets/portfolio-prism.png"
+type = "image"
+title = "Prism Commercial Tower"
+
+[[generated]]
+id = "vJKfIdenoNVkR0cMxmSg7"
+uri = "file://artifacts/sambhav-architects/src/assets/portfolio-grove.png"
+type = "image"
+title = "The Grove Villa"
+
+[[generated]]
+id = "xjOuPVxnUtTqvj1JeGGDe"
+uri = "file://artifacts/sambhav-architects/src/assets/portfolio-aurum.png"
+type = "image"
+title = "Aurum Interior"
+
+[[generated]]
+id = "Bh-0fQ5QDGGEqgajlQZyr"
+uri = "file://artifacts/sambhav-architects/src/assets/portfolio-zenith.png"
+type = "image"
+title = "Zenith Elevation"
+
+[[generated]]
+id = "tMCGwV3TQ8qoK-wBLfAdb"
+uri = "file://artifacts/sambhav-architects/src/assets/portfolio-heritage.png"
+type = "image"
+title = "Heritage Loft Renovation"
+
+[[generated]]
+id = "jVoeEcrwGZ03bStdyC9qv"
+uri = "file://artifacts/sambhav-architects/src/assets/cta-bg.png"
+type = "image"
+title = "Architectural background image"
