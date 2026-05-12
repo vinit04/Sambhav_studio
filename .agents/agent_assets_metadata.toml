@@ -54,3 +54,9 @@ id = "jVoeEcrwGZ03bStdyC9qv"
 uri = "file://artifacts/sambhav-architects/src/assets/cta-bg.png"
 type = "image"
 title = "Architectural background image"
+
+[[generated]]
+id = "bb9ItnaDlTwl8MD7LIKdU"
+uri = "file://attached_assets/generated_images/ultra_premium_modern_luxury_831a.png"
+type = "image"
+title = "generated_image"
