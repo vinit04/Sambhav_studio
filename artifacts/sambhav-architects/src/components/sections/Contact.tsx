@@ -258,7 +258,7 @@ export default function Contact() {
             >
               <iframe
                 title="Sambhav Architects Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3749.2!2d73.7812!3d20.0059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeb0f0a4c4c4b%3A0x8e4b1d0f0a4c4c4b!2sBusiness%20Square%2C%20Sharanpur%20Rd%2C%20Near%20Canada%20Corner%2C%20Nashik%2C%20Maharashtra%20422002!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin&q=Business+Square+Sharanpur+Road+Canada+Corner+Nashik+Maharashtra"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3749.3!2d73.7666345!3d20.0005465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeb041e85796f%3A0xfd902543cc87bfde!2sSambhav%20Architects%20Nashik!5e0!3m2!1sen!2sin!4v1715000000000!5m2!1sen!2sin"
                 width="100%"
                 height="220"
                 style={{ border: 0, display: 'block' }}
