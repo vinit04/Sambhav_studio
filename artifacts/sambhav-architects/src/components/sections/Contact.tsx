@@ -247,6 +247,46 @@ export default function Contact() {
                 </motion.div>
               ))}
             </div>
+
+            {/* Google Maps embed */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.55 }}
+              className="mt-10 rounded-2xl overflow-hidden border"
+              style={{ borderColor: 'hsl(var(--border))', boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}
+            >
+              <iframe
+                title="Sambhav Architects Location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3749.2!2d73.7812!3d20.0059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeb0f0a4c4c4b%3A0x8e4b1d0f0a4c4c4b!2sBusiness%20Square%2C%20Sharanpur%20Rd%2C%20Near%20Canada%20Corner%2C%20Nashik%2C%20Maharashtra%20422002!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin&q=Business+Square+Sharanpur+Road+Canada+Corner+Nashik+Maharashtra"
+                width="100%"
+                height="220"
+                style={{ border: 0, display: 'block' }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div
+                className="px-4 py-3 flex items-center justify-between"
+                style={{ backgroundColor: 'hsl(var(--card))', borderTop: '1px solid hsl(var(--border))' }}
+              >
+                <p className="text-xs font-medium" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                  S2, Business Square, Sharanpur Rd, Nashik
+                </p>
+                <a
+                  href="https://maps.google.com/?q=Business+Square+Sharanpur+Road+Canada+Corner+Nashik+Maharashtra+422002"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1 transition-opacity hover:opacity-70"
+                  style={{ color: 'hsl(var(--primary))' }}
+                >
+                  Get Directions
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </motion.div>
           </motion.div>
 
           <motion.div
