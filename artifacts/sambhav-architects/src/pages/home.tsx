@@ -10,6 +10,7 @@ import Testimonials from '@/components/sections/Testimonials';
 import Stats from '@/components/sections/Stats';
 import CTA from '@/components/sections/CTA';
 import Contact from '@/components/sections/Contact';
+import InstagramStrip from '@/components/sections/InstagramStrip';
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <Stats />
         <CTA />
         <Contact />
+        <InstagramStrip />
       </main>
       <Footer />
     </div>
