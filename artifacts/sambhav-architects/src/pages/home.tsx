@@ -5,6 +5,7 @@ import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Services from '@/components/sections/Services';
 import Portfolio from '@/components/sections/Portfolio';
+import BeforeAfter from '@/components/sections/BeforeAfter';
 import Process from '@/components/sections/Process';
 import Testimonials from '@/components/sections/Testimonials';
 import Stats from '@/components/sections/Stats';
@@ -21,6 +22,7 @@ export default function Home() {
         <About />
         <Services />
         <Portfolio />
+        <BeforeAfter />
         <Process />
         <Testimonials />
         <Stats />

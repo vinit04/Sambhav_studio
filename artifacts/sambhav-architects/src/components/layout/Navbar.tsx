@@ -6,49 +6,17 @@ function Logo({ dark = false }: { dark?: boolean }) {
   const accent = 'hsl(165 40% 28%)';
   return (
     <a href="#" className="flex items-center gap-3 group select-none" data-testid="link-logo">
-      {/* House icon matching Figma reference */}
       <svg width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Roof triangle */}
-        <path
-          d="M6 22L22 7L38 22"
-          stroke={accent}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {/* House body rectangle */}
-        <rect
-          x="9"
-          y="22"
-          width="26"
-          height="16"
-          rx="0.5"
-          stroke={accent}
-          strokeWidth="2.2"
-          fill="none"
-        />
-        {/* Door arch */}
-        <path
-          d="M18 38V31.5C18 29.567 19.567 28 21.5 28V28C23.433 28 25 29.567 25 31.5V38"
-          stroke={accent}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        {/* Chimney accent dot */}
+        <path d="M6 22L22 7L38 22" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="9" y="22" width="26" height="16" rx="0.5" stroke={accent} strokeWidth="2.2" fill="none" />
+        <path d="M18 38V31.5C18 29.567 19.567 28 21.5 28V28C23.433 28 25 29.567 25 31.5V38" stroke={accent} strokeWidth="2" strokeLinecap="round" />
         <circle cx="29" cy="20" r="1.5" fill="hsl(38 44% 58%)" />
       </svg>
-
       <div className="flex flex-col leading-none">
-        <span
-          className="font-serif font-bold tracking-[0.25em] uppercase text-base"
-          style={{ color: fg }}
-        >
+        <span className="font-serif font-bold tracking-[0.25em] uppercase text-base" style={{ color: fg }}>
           SAMBHAV
         </span>
-        <span
-          className="text-[9px] tracking-[0.35em] uppercase font-medium mt-[2px]"
-          style={{ color: 'hsl(165 40% 28%)' }}
-        >
+        <span className="text-[9px] tracking-[0.35em] uppercase font-medium mt-[2px]" style={{ color: 'hsl(165 40% 28%)' }}>
           ARCHITECTS
         </span>
       </div>
@@ -104,17 +72,6 @@ export default function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <a
-              href="tel:+917588735290"
-              className="text-xs font-medium tracking-wide transition-colors duration-200"
-              style={{ color: 'hsl(25 10% 45%)' }}
-              onMouseEnter={e => { (e.target as HTMLElement).style.color = 'hsl(165 40% 28%)'; }}
-              onMouseLeave={e => { (e.target as HTMLElement).style.color = 'hsl(25 10% 45%)'; }}
-              data-testid="link-nav-phone"
-            >
-              +91 75887 35290
-            </a>
-            <div className="w-px h-4 bg-[hsl(35_18%_82%)]" />
             <a
               href="#contact"
               className="text-xs font-semibold uppercase tracking-[0.18em] px-5 py-2.5 rounded-full text-white transition-all duration-200 hover:opacity-90 hover:scale-[1.02]"
