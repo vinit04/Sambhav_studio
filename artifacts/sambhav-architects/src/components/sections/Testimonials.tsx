@@ -113,7 +113,7 @@ export default function Testimonials() {
 
           {/* Google Rating Badge */}
           <motion.a
-            href="https://www.google.com/maps/place/Sambhav+Architects+Nashik"
+            href="https://www.google.com/search?q=sambhav+architects+nashik#lrd=0x3bddeb041e85796f:0xfd902543cc87bfde,1,,,,"
             target="_blank"
             rel="noreferrer"
             initial={{ opacity: 0, scale: 0.92 }}
@@ -219,7 +219,7 @@ export default function Testimonials() {
         className="text-center mt-14"
       >
         <a
-          href="https://www.google.com/maps/place/Sambhav+Architects+Nashik"
+          href="https://www.google.com/search?q=sambhav+architects+nashik#lrd=0x3bddeb041e85796f:0xfd902543cc87bfde,3,,,,"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border text-sm font-semibold transition-all duration-200 hover:shadow-md hover:scale-[1.02]"
