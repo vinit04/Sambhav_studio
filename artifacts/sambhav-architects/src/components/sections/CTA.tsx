@@ -39,12 +39,12 @@ export default function CTA() {
         <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-6 text-center">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="max-w-3xl mx-auto bg-background/10 backdrop-blur-md border border-white/10 p-12 md:p-20"
+          className="max-w-3xl mx-auto bg-background/10 backdrop-blur-md border border-white/10 p-8 sm:p-12 md:p-20"
         >
           <span className="text-primary tracking-widest uppercase text-sm font-medium mb-6 block">
             Start Your Project

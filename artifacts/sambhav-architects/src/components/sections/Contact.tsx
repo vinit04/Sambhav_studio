@@ -187,7 +187,7 @@ export default function Contact() {
   const successWaMsg = buildWaMsg(submittedName, submittedService, submittedBudget);
 
   return (
-    <section id="contact" className="py-32 relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--background))' }} ref={ref}>
+    <section id="contact" className="py-16 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--background))' }} ref={ref}>
       <div className="absolute top-0 right-0 w-1/2 h-full opacity-30 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse at top right, hsl(var(--primary) / 0.12) 0%, transparent 70%)' }}
       />

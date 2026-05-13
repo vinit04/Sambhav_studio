@@ -231,7 +231,7 @@ export default function BeforeAfter() {
   const isInView = useInView(ref, { once: true, margin: '-8%' });
 
   return (
-    <section id="transformations" className="py-32 relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--background))' }} ref={ref}>
+    <section id="transformations" className="py-16 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--background))' }} ref={ref}>
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{ backgroundImage: 'radial-gradient(circle, hsl(var(--primary)) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
 

@@ -93,7 +93,7 @@ export default function Portfolio() {
     : projects.filter(p => p.category === activeCategory);
 
   return (
-    <section id="portfolio" className="py-32 bg-[hsl(var(--background))] relative" ref={ref}>
+    <section id="portfolio" className="py-16 md:py-32 bg-[hsl(var(--background))] relative" ref={ref}>
       <div className="container mx-auto px-6 md:px-12 max-w-7xl">
 
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
@@ -121,7 +121,8 @@ export default function Portfolio() {
             initial={{ opacity: 0, x: 16 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap gap-1 p-1 bg-[hsl(var(--card))] rounded-full border border-[hsl(var(--border))]"
+            className="flex overflow-x-auto gap-1 p-1 bg-[hsl(var(--card))] rounded-full border border-[hsl(var(--border))] scrollbar-none"
+            style={{ WebkitOverflowScrolling: 'touch' }}
           >
             {categories.map(cat => (
               <motion.button

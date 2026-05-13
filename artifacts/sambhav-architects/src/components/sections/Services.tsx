@@ -144,7 +144,7 @@ export default function Services() {
   const isInView = useInView(ref, { once: true, margin: '-10%' });
 
   return (
-    <section id="services" className="py-32 bg-background relative" ref={ref}>
+    <section id="services" className="py-16 md:py-32 bg-background relative" ref={ref}>
       <div className="container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div>

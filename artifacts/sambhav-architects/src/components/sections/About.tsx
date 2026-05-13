@@ -20,10 +20,10 @@ export default function About() {
       id="about" 
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="py-32 bg-secondary relative overflow-hidden"
+      className="py-16 md:py-32 bg-secondary relative overflow-hidden"
     >
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
           
           <div className="relative aspect-[4/5] md:aspect-square overflow-hidden rounded-sm w-full max-w-md mx-auto lg:mx-0">
             <motion.div 

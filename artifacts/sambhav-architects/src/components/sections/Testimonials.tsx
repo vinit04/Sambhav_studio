@@ -91,7 +91,7 @@ export default function Testimonials() {
   const isInView = useInView(ref, { once: true, margin: '-8%' });
 
   return (
-    <section className="py-32 relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--secondary))' }} ref={ref}>
+    <section className="py-16 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--secondary))' }} ref={ref}>
 
       {/* Header */}
       <div className="container mx-auto px-6 md:px-12 max-w-7xl mb-14">
