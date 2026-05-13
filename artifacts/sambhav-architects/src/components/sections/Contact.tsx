@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useForm, ValidationError } from '@formspree/react';
 
 const services = [
   'Residential Architecture',
@@ -20,11 +21,13 @@ function FloatingInput({
   type = 'text',
   placeholder = '',
   testId,
+  name,
 }: {
   label: string;
   type?: string;
   placeholder?: string;
   testId?: string;
+  name: string;
 }) {
   const [focused, setFocused] = useState(false);
   const [value, setValue] = useState('');
@@ -42,6 +45,7 @@ function FloatingInput({
       </motion.label>
       <input
         type={type}
+        name={name}
         placeholder={focused ? placeholder : ''}
         value={value}
         onChange={e => setValue(e.target.value)}
@@ -55,7 +59,7 @@ function FloatingInput({
   );
 }
 
-function AnimatedSelect({ label, options, testId }: { label: string; options: string[]; testId?: string }) {
+function AnimatedSelect({ label, options, testId, name }: { label: string; options: string[]; testId?: string; name: string }) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState('');
   const ref = useRef<HTMLDivElement>(null);
@@ -70,6 +74,7 @@ function AnimatedSelect({ label, options, testId }: { label: string; options: st
 
   return (
     <div className="relative pt-5" ref={ref}>
+      <input type="hidden" name={name} value={selected} />
       <motion.label
         animate={{ y: selected || open ? -22 : 0, scale: selected || open ? 0.78 : 1, color: open ? 'hsl(var(--primary))' : 'hsl(var(--muted-foreground))' }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
@@ -142,10 +147,11 @@ function AnimatedSelect({ label, options, testId }: { label: string; options: st
   );
 }
 
-function BudgetSelector() {
+function BudgetSelector({ name }: { name: string }) {
   const [selected, setSelected] = useState('');
   return (
     <div className="pt-5">
+      <input type="hidden" name={name} value={selected} />
       <p className="text-[0.68rem] uppercase tracking-[0.18em] text-[hsl(var(--muted-foreground))] font-medium mb-3">Estimated Budget</p>
       <div className="flex flex-wrap gap-2">
         {budgets.map(b => (
@@ -172,7 +178,7 @@ function BudgetSelector() {
 export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-10%' });
-  const [submitted, setSubmitted] = useState(false);
+  const [state, handleSubmit] = useForm('maqvkolw');
 
   return (
     <section id="contact" className="py-32 relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--background))' }} ref={ref}>
@@ -299,7 +305,7 @@ export default function Contact() {
               style={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))' }}>
 
               <AnimatePresence mode="wait">
-                {submitted ? (
+                {state.succeeded ? (
                   <motion.div
                     key="success"
                     initial={{ opacity: 0, scale: 0.95 }}
@@ -321,51 +327,63 @@ export default function Contact() {
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     className="space-y-2"
-                    onSubmit={e => { e.preventDefault(); setSubmitted(true); }}
+                    onSubmit={handleSubmit}
                   >
                     <div className="mb-6">
                       <h3 className="text-2xl font-serif font-semibold text-[hsl(var(--foreground))]">Send an Inquiry</h3>
                       <p className="text-[hsl(var(--muted-foreground))] text-sm mt-1">Fill in the details and we'll respond promptly.</p>
                     </div>
 
+                    {state.errors && state.errors.length > 0 && (
+                      <div className="mb-4 px-4 py-3 rounded-xl text-sm text-red-600 bg-red-50 border border-red-200">
+                        Something went wrong. Please try again or call us directly.
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
-                      <FloatingInput label="Full Name" placeholder="Rahul Deshmukh" testId="input-name" />
-                      <FloatingInput label="Phone Number" type="tel" placeholder="+91 98765 43210" testId="input-phone" />
+                      <FloatingInput label="Full Name" placeholder="Rahul Deshmukh" testId="input-name" name="name" />
+                      <FloatingInput label="Phone Number" type="tel" placeholder="+91 98765 43210" testId="input-phone" name="phone" />
                     </div>
 
-                    <FloatingInput label="Email Address" type="email" placeholder="you@example.com" testId="input-email" />
+                    <FloatingInput label="Email Address" type="email" placeholder="you@example.com" testId="input-email" name="email" />
+                    <ValidationError field="email" prefix="Email" errors={state.errors} className="text-xs text-red-500 mt-1" />
 
-                    <AnimatedSelect label="Service Required" options={services} testId="select-service" />
-                    <AnimatedSelect label="Project Type" options={['New Construction', 'Renovation', 'Interior Only', 'Consultation', 'Other']} testId="select-project-type" />
+                    <AnimatedSelect label="Service Required" options={services} testId="select-service" name="service" />
+                    <AnimatedSelect label="Project Type" options={['New Construction', 'Renovation', 'Interior Only', 'Consultation', 'Other']} testId="select-project-type" name="project_type" />
 
-                    <BudgetSelector />
+                    <BudgetSelector name="budget" />
 
                     <div className="relative pt-5">
                       <label className="text-[0.68rem] uppercase tracking-[0.18em] text-[hsl(var(--muted-foreground))] font-medium">Your Message</label>
                       <textarea
                         rows={3}
+                        name="message"
                         data-testid="input-message"
                         className="w-full mt-2 bg-transparent border-0 border-b-2 border-[hsl(var(--border))] py-3 text-[hsl(var(--foreground))] text-sm focus:outline-none resize-none placeholder:text-[hsl(var(--muted-foreground))/0.5] transition-colors duration-200"
                         placeholder="Tell us about your dream project..."
                         onFocus={e => { e.target.style.borderBottomColor = 'hsl(var(--primary))'; }}
                         onBlur={e => { e.target.style.borderBottomColor = 'hsl(var(--border))'; }}
                       />
+                      <ValidationError field="message" prefix="Message" errors={state.errors} className="text-xs text-red-500 mt-1" />
                     </div>
 
                     <div className="pt-6">
                       <motion.button
                         type="submit"
+                        disabled={state.submitting}
                         data-testid="button-submit"
-                        whileHover={{ scale: 1.01 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="w-full py-4 rounded-xl font-semibold text-sm uppercase tracking-[0.15em] text-white relative overflow-hidden group"
+                        whileHover={{ scale: state.submitting ? 1 : 1.01 }}
+                        whileTap={{ scale: state.submitting ? 1 : 0.98 }}
+                        className="w-full py-4 rounded-xl font-semibold text-sm uppercase tracking-[0.15em] text-white relative overflow-hidden group disabled:opacity-60 disabled:cursor-not-allowed"
                         style={{ background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.75) 100%)' }}
                       >
                         <span className="relative z-10 flex items-center justify-center gap-2">
-                          Submit Inquiry
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                          </svg>
+                          {state.submitting ? 'Sending…' : 'Submit Inquiry'}
+                          {!state.submitting && (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                              <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                          )}
                         </span>
                         <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </motion.button>
